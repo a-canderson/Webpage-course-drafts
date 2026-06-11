@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACA | Developer at CORD</title>
+    
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --accent-color: #4f46e5;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Dark Mode Theme Variables */
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #6366f1;
+            --card-bg: #1e293b;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 0.5px;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            padding: 3.5rem 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px var(--shadow);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+        }
+
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        .position {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .institution {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+        }
+
+        /* Link to ai.html */
+        .ai-link {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px var(--shadow);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .ai-link:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ACA</div>
+        <button class="theme-toggle" id="themeBtn">Dark Mode</button>
+    </header>
+
+    <main>
+        <div class="profile-card">
+            <h1 id="greeting">Hello!</h1> 
+            <div class="position">developer</div>
+            <p class="institution">Institution: <strong>CORD</strong></p>
+            
+            <a href="ai.html" class="ai-link">Explore AI Project</a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 ACA &bull; Powered by CORD
+    </footer>
+
+    <script>
+        // 1. Dark Mode Toggle Logic
+        const themeBtn = document.getElementById('themeBtn');
+        
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+                themeBtn.textContent = 'Dark Mode';
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                themeBtn.textContent = 'Light Mode';
+            }
+        });
+
+        // 2. Dynamic Time-Based Greeting
+        const greetingEl = document.getElementById('greeting');
+        const currentHour = new Date().getHours();
+        let greetingText = "Hello";
+
+        if (currentHour < 12) {
+            greetingText = "Good Morning";
+        } else if (currentHour < 18) {
+            greetingText = "Good Afternoon";
+        } else {
+            greetingText = "Good Evening";
+        }
+
+        greetingEl.textContent = `${greetingText}, I'm ACA`;
+    </script>
+</body>
+</html>
