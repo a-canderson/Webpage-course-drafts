@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTL Lesson Prompt Generator for Faculty</title>
+    <style>
+        /* CSS Variables for Easy Theme Configuration & ADA High Contrast Compliance */
+        :root {
+            --primary-color: #003366;
+            --primary-hover: #002244;
+            --secondary-color: #4d4d4d;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #222222;
+            --border-color: #cccccc;
+            --focus-outline: #ff9900;
+            --success-color: #1e7e34;
+        }
+
+        /* Global Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        /* Info Box regarding CTL */
+        .info-box {
+            background-color: #e6f2ff;
+            border-left: 5px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .info-box strong {
+            color: var(--primary-color);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .hint {
+            font-size: 0.9rem;
+            color: #555555;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-color);
+            background-color: #ffffff;
+        }
+
+        /* ADA Compliant Keyboard Focus Outline */
+        input:focus,
+        textarea:focus,
+        select:focus,
+        button:focus {
+            outline: 3px solid var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Navigation Wizard Tabs/Buttons */
+        .step-container {
+            display: none; /* Controlled by JS */
+        }
+
+        .step-container.active {
+            display: block;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #333333;
+        }
+
+        /* Hidden visually but accessible to screen readers */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* Output Area Styling */
+        .output-box {
+            background-color: #f9f9f9;
+            border: 2px dashed var(--primary-color);
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .copy-status {
+            display: inline-block;
+            margin-left: 15px;
+            color: var(--success-color);
+            font-weight: bold;
+            visibility: hidden;
+        }
+
+        /* Progress Indicator Box */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background: #e0e0e0;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #666;
+            border-right: 1px solid #fff;
+        }
+
+        .progress-step.active {
+            background: var(--primary-color);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<main class="container" id="main-content" role="main">
+    <header>
+        <h1>Interactive CTL Lesson Prompt Generator</h1>
+        <p>Welcome! This tool helps industry experts transitioning to teaching build structured, high-quality artificial intelligence prompts. By filling out this form, you will generate a comprehensive prompt to build a contextualized lesson layout.</p>
+    </header>
+
+    <section class="info-box" aria-labelledby="ctl-def-heading">
+        <h2 id="ctl-def-heading" style="font-size: 1.1rem; margin-bottom: 5px;">What is Contextual Teaching & Learning (CTL)?</h2>
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+            <strong>Contextualization</strong> is an instructional strategy that links the learning of foundational skills or academic principles directly to concrete, real-world disciplinary contexts or occupational applications. Instead of teaching principles or theories in the abstract, CTL utilizes your real-world industry background to frame concepts, making lessons drastically more motivating and accessible for community college students.
+        </p>
+    </section>
+
+    <div class="progress-bar" role="img" aria-label="Step progress indicator">
+        <div class="progress-step active" id="p-step-1">1: Basics & Objectives</div>
+        <div class="progress-step" id="p-step-2">2: Lesson Structure</div>
+        <div class="progress-step" id="p-step-3">3: Generate Prompt</div>
+    </div>
+
+    <form id="promptForm" onsubmit="return false;">
+
+        <div class="step-container active" id="step-1" aria-labelledby="step-1-title">
+            <h2 id="step-1-title">Step 1: Lesson Framework & Objectives</h2>
+            
+            <div class="form-group">
+                <label for="lessonSubject">Lesson Subject / Industry Domain</label>
+                <span id="subject-hint" class="hint">E.g., Automotive Technology, Welding, Allied Health Nursing, Cybersecurity, Culinary Arts</span>
+                <input type="text" id="lessonSubject" aria-describedby="subject-hint" required placeholder="e.g., Allied Health Nursing">
+            </div>
+
+            <div class="form-group">
+                <label for="lessonTitle">Proposed Lesson Title</label>
+                <span id="title-hint" class="hint">Give your lesson or topic modularity a descriptive name.</span>
+                <input type="text" id="lessonTitle" aria-describedby="title-hint" required placeholder="e.g., Calculating Precise Dosage Intravenous Infusion Rates">
+            </div>
+
+            <div class="form-group">
+                <label for="learningObjectives">Learning Objectives</label>
+                <span id="objectives-hint" class="hint">What should your students walk away knowing or being able to execute by the end of this session? (Separate multiple with commas or line breaks).</span>
+                <textarea id="learningObjectives" aria-describedby="objectives-hint" required placeholder="e.g., Convert units between milligrams and micrograms, Set up a basic infusion rate equation, Check work to minimize clinical errors."></textarea>
+            </div>
+        </div>
+
+
+        <div class="step-container" id="step-2" aria-labelledby="step-2-title">
+            <h2 id="step-2-title">Step 2: Core Components Configuration</h2>
+            <p style="font-size: 0.95rem; color:#444;">This configuration guides the AI to automatically structure your lesson containing diagnostic evaluations, instructional material, field specific scenario applications, and key summaries.</p>
+
+            <div class="form-group">
+                <label for="industryScenario">Real-World Industry Scenario / Contextual Backdrop</label>
+                <span id="scenario-hint" class="hint">Describe a routine or complex setting from your actual workforce experience where these academic skills are used.</span>
+                <textarea id="industryScenario" aria-describedby="scenario-hint" required placeholder="e.g., A busy emergency room setting where a nurse receives an emergency order for a pediatric patient needing a fast setup of a continuous infusion."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="pretestConfig">Pre-Test / Diagnostic Setup</label>
+                <select id="pretestConfig">
+                    <option value="3 multiple-choice questions assessing foundational math/reading prerequisites">3 Multiple-Choice Questions (Prerequisites Check)</option>
+                    <option value="2 open-ended operational reflection questions related to industry practices">2 Open-Ended Reflection Questions</option>
+                    <option value="A brief 5-question true/false prerequisite safety screening">5-Question True/False Screening</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="implementationStrategies">Implementation Strategies Format</label>
+                <select id="implementationStrategies">
+                    <option value="Interactive guided group-work and structured laboratory experimentation steps">Interactive Guided Group-Work / Lab Setup</option>
+                    <option value="Think-Pair-Share peer reflection models designed for vocational settings">Think-Pair-Share Class Discussions</option>
+                    <option value="Individual troubleshooting workstations simulating standard field operations">Individual Troubleshooting Workstations</option>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="step-container" id="step-3" aria-labelledby="step-3-title">
+            <h2 id="step-3-title">Step 3: Copy and Deploy Your Prompt</h2>
+            <p>Your comprehensive Contextual Teaching and Learning Prompt is compiled below. Copy this output text block and input it directly into your preferred generative AI system (such as ChatGPT, Gemini, or Claude) to construct your full lesson artifact.</p>
+
+            <div class="form-group">
+                <button type="button" class="btn-primary" onclick="copyPromptToClipboard()">Copy Prompt Text</button>
+                <span id="copyFeedback" class="copy-status" role="status" aria-live="polite">Prompt Copied to Clipboard!</span>
+            </div>
+
+            <label for="generatedPromptText">Your Custom Output AI Prompt:</label>
+            <div id="generatedPromptText" class="output-box" role="region" aria-live="polite" tabindex="0">Your compiled prompt output text will render here once you complete the fields...</div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button type="button" id="prevBtn" class="btn-secondary" onclick="navigateStep(-1)" style="display: none;">Previous Step</button>
+            <button type="button" id="nextBtn" class="btn-primary" onclick="navigateStep(1)">Next Step</button>
+        </div>
+
+    </form>
+</main>
+
+<script>
+    // System Architecture Configuration Tracking
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    /**
+     * Controls sequential layout presentation via semantic pagination buttons.
+     * @param {number} direction - Accepts integers 1 or -1 to adjust structural navigation steps.
+     */
+    function navigateStep(direction) {
+        // Validation check for mandatory inputs prior to advancement
+        if (direction === 1 && !validateCurrentStepInputs()) {
+            alert("Please complete all required data entry modules before proceeding to the subsequent screen.");
+            return;
+        }
+
+        // Deactivate active views
+        document.getElementById(`step-${currentStep}`).classList.remove('active');
+        document.getElementById(`p-step-${currentStep}`).classList.remove('active');
+
+        // Modify baseline step parameter
+        currentStep += direction;
+
+        // Force boundaries safety lock
+        if (currentStep < 1) currentStep = 1;
+        if (currentStep > totalSteps) currentStep = totalSteps;
+
+        // Activate new views
+        document.getElementById(`step-${currentStep}`).classList.add('active');
+        document.getElementById(`p-step-${currentStep}`).classList.add('active');
+
+        // Manage Dynamic Button Visibility Array configurations
+        if (currentStep === 1) {
+            document.getElementById('prevBtn').style.display = 'none';
+            document.getElementById('nextBtn').innerText = 'Next Step';
+        } else if (currentStep === totalSteps) {
+            document.getElementById('prevBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').style.display = 'none';
+            generatePromptPayload(); // Assemble textual block automatically on step 3 transition
+        } else {
+            document.getElementById('prevBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').innerText = 'Next Step';
+        }
+
+        // Shift accessibility keyboard focus to the title header element of the newly activated wizard view
+        const targetHeader = document.getElementById(`step-${currentStep}-title`);
+        targetHeader.setAttribute('tabindex', '-1');
+        targetHeader.focus();
+    }
+
+    /**
+     * Checks form validity on the currently visible panel step.
+     * @returns {boolean}
+     */
+    function validateCurrentStepInputs() {
+        const activeContainer = document.getElementById(`step-${currentStep}`);
+        const requiredElements = activeContainer.querySelectorAll('[required]');
+        for (let elem of requiredElements) {
+            if (!elem.value.trim()) {
+                elem.focus();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Compiles inputs into a clean, comprehensive AI lesson generation prompt.
+     */
+    function generatePromptPayload() {
+        // Collect field input states
+        const subject = document.getElementById('lessonSubject').value.trim();
+        const title = document.getElementById('lessonTitle').value.trim();
+        const objectives = document.getElementById('learningObjectives').value.trim();
+        const scenario = document.getElementById('industryScenario').value.trim();
+        const pretest = document.getElementById('pretestConfig').value;
+        const strategy = document.getElementById('implementationStrategies').value;
+
+        // Structural Prompt Assembly Template Injection Block
+        const structuredPromptText = `You are an expert instructional designer specializing in Contextual Teaching and Learning (CTL) frameworks within community college systems. Create a complete, highly structured lesson blueprint designed for industry experts who are new to teaching. 
+
+### LESSON META-DATA PARAMETERS:
+- **Lesson Title:** ${title}
+- **Subject Domain / Program Area:** ${subject}
+- **Target Performance Objectives:**
+${objectives}
+
+### INSTRUCTIONAL PEDAGOGY SPECIFICATIONS:
+Please construct the detailed curricular lesson document incorporating each of the following mandatory sections cleanly:
+
+1. **Title & Structural Overview:** Display a prominent title, summary statement, and targeted framework outline mapping the core competencies.
+2. **Definition of Contextual Teaching & Learning:** Provide a dedicated introductory sentence or section explaining to a new educator how this specific lesson bridges academic core mechanics directly with the career applications to improve student performance and comprehension.
+3. **Pre-Test/Diagnostic Baseline Assessment:** Design a diagnostic evaluation setup utilizing: "${pretest}". Include correct answers and brief instructional rationale explanations for each.
+4. **Core Content Blocks & Theoretical Framework:** Break down the subject matter into small, sequential concepts. Present theories and skills directly side-by-side with industry applications instead of abstractly.
+5. **Real-World Case Examples & Scenarios:** Develop an immersive instructional workflow module focused squarely around the following workplace occurrence: "${scenario}". Walk students step-by-step through solving this specific scenario using the lesson's target skills.
+6. **Summary Framework:** Provide a concise breakdown review recapping foundational rules, critical procedures, and takeaway formulas.
+7. **Strategies for Implementation:** Detail structured instructions outlining how a new faculty member can facilitate this lesson using: "${strategy}".
+
+Ensure the resulting lesson maintains clear formatting, crisp professional language, and easily digestible steps appropriate for adult learners in career technical education pipelines.`;
+
+        // Render string data safely into the presentation interface block
+        document.getElementById('generatedPromptText').innerText = structuredPromptText;
+    }
+
+    /**
+     * Copies text to user clipboard via standard modern Navigator API while maintaining screen reader notifications.
+     */
+    function copyPromptToClipboard() {
+        const textToCopy = document.getElementById('generatedPromptText').innerText;
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const feedbackEl = document.getElementById('copyFeedback');
+            feedbackEl.style.visibility = 'visible';
+            
+            // Auto disappear announcement banner state after a 4-second delay
+            setTimeout(() => {
+                feedbackEl.style.visibility = 'hidden';
+            }, 4000);
+        }).catch(err => {
+            alert('Failed to copy text matrix automatically. Please manually select the prompt box and copy content via standard shortcuts.');
+        });
+    }
+</script>
+
+</body>
+</html>
